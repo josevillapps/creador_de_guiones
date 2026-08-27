@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guiones Brutales</title>
+<meta name="description" content="Generador de guiones de venta brutales para WhatsApp y Reels, para cualquier nicho.">
+<meta name="theme-color" content="#08080A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <i class="bm bm-1"></i><i class="bm bm-2"></i><i class="bm bm-3"></i>
+      </span>
+      <div class="brand-text">
+        <h1>Guiones Brutales</h1>
+        <p>Guiones de venta para WhatsApp &amp; Reels · cualquier nicho</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Configuración y clave API">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.7.36 1.51.7 1.51 1z"></path></svg>
+    </button>
+  </header>
+
+  <main class="layout">
+
+    <section class="brief-panel">
+      <h2 class="panel-title"><span class="tick"></span>El brief</h2>
+      <form id="briefForm">
+
+        <div class="field">
+          <label for="nicho">Nicho o industria</label>
+          <input id="nicho" name="nicho" type="text" placeholder="Odontología, lotes campestres…" required>
+        </div>
+
+        <div class="field">
+          <label for="producto">Producto o servicio</label>
+          <input id="producto" name="producto" type="text" placeholder="Ortodoncia invisible, lote 500m²…" required>
+        </div>
+
+        <div class="field">
+          <label for="formato">Formato</label>
+          <div class="toggle-group" role="radiogroup" aria-label="Formato">
+            <button type="button" class="toggle-btn active" data-value="Reel" aria-pressed="true">Reel</button>
+            <button type="button" class="toggle-btn" data-value="WhatsApp" aria-pressed="false">WhatsApp</button>
+          </div>
+          <input type="hidden" id="formato" name="formato" value="Reel">
+        </div>
+
+        <div class="field">
+          <label for="objetivo">Objetivo del guion</label>
+          <select id="objetivo" name="objetivo">
+            <option value="Agendar una cita o valoración">Agendar cita o valoración</option>
+            <option value="Conseguir que envíen datos para una cotización por WhatsApp">Pedir cotización por WhatsApp</option>
+            <option value="Generar mensajes directos de leads interesados">Generar leads y mensajes directos</option>
+            <option value="Cerrar una venta directa desde la pieza">Cerrar la venta ahí mismo</option>
+            <option value="Responder y desactivar una objeción puntual">Responder una objeción</option>
+            <option value="Reactivar un lead que se enfrió">Reactivar un lead frío</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bloqueo">¿Qué frena a tu cliente ideal?</label>
+          <textarea id="bloqueo" name="bloqueo" rows="3" placeholder="Cree que no le alcanza, no sabe si aplica, no confía todavía…" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="tono">Tono</label>
+          <select id="tono" name="tono">
+            <option value="afirmativo" selected>Afirmativo y honesto</option>
+            <option value="retador">Directo y retador</option>
+            <option value="cercano">Cercano y conversacional</option>
+            <option value="autoridad">Educativo y de autoridad</option>
+          </select>
+        </div>
+
+        <details class="extras">
+          <summary>Afinar más <span class="chev" aria-hidden="true"></span></summary>
+          <div class="extras-body">
+            <div class="field">
+              <label for="gancho">Gancho o ángulo</label>
+              <input id="gancho" name="gancho" type="text" placeholder="Déjalo vacío y yo lo invento">
+            </div>
+            <div class="field">
+              <label for="extra">Datos clave a usar</label>
+              <textarea id="extra" name="extra" rows="3" placeholder="Precio, promoción real, restricciones legales, qué no mencionar…"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <button type="submit" class="btn-generate" id="generateBtn">Generar guion</button>
+        <p class="form-hint" id="apiHint">Falta tu clave API. <button type="button" id="openSettingsFromHint" class="link-btn">Configurar</button></p>
+      </form>
+    </section>
+
+    <section class="script-panel">
+
+      <div id="scriptEmpty" class="script-empty">
+        <div class="empty-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h3>Aquí aparece tu guion</h3>
+        <p>Llena el brief y dale a generar. Sale con gancho, desarrollo y cierre, listo para grabar o pegar.</p>
+      </div>
+
+      <div id="scriptLoading" class="script-loading hidden">
+        <div class="loader-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p id="loadingText">Afilando el gancho…</p>
+      </div>
+
+      <div id="scriptError" class="script-error hidden"></div>
+
+      <article id="scriptPage" class="script-page hidden">
+        <div class="stamp" id="stamp"><span>Listo</span></div>
+
+        <div class="slugline">
+          <span class="slug-chip" id="outFormato">REEL</span>
+          <span class="slug-item"><em>Ángulo</em><b id="outAngulo">—</b></span>
+          <span class="slug-item"><em>Fórmula</em><b id="outFormula">—</b></span>
+        </div>
+
+        <div class="script-section s-gancho">
+          <h3>Gancho <span class="timecode">0–3 seg</span></h3>
+          <p id="outGancho"></p>
+        </div>
+
+        <div class="script-section s-alt" id="altWrap">
+          <h3>Variantes de gancho</h3>
+          <ul id="outGanchosAlt"></ul>
+        </div>
+
+        <div class="script-section s-desarrollo">
+          <h3>Desarrollo</h3>
+          <p id="outDesarrollo"></p>
+        </div>
+
+        <div class="script-section s-cierre">
+          <h3>Cierre y llamado a la acción</h3>
+          <p id="outCierre"></p>
+        </div>
+
+        <div class="script-section s-copy">
+          <h3>Copy del post</h3>
+          <p id="outCopyPost"></p>
+        </div>
+
+        <div class="script-section s-nota">
+          <h3 id="notaFinalLabel">Nota de producción</h3>
+          <p id="outNotaFinal"></p>
+        </div>
+
+        <div class="script-actions">
+          <button id="copyBtn" class="btn-secondary" type="button">Copiar guion</button>
+          <button id="regenBtn" class="btn-secondary" type="button">Otra versión</button>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <section class="history">
+    <h2 class="panel-title"><span class="tick tick-alt"></span>Guiones anteriores</h2>
+    <div id="historyList" class="history-list">
+      <p class="history-empty">Todavía no hay guiones. El primero queda archivado aquí.</p>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>Guiones Brutales · herramienta interna</p>
+  </footer>
+
+</div>
+
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Configuración</h2>
+
+    <label class="modal-label" for="apiKeyInput">Clave API de Anthropic</label>
+    <input id="apiKeyInput" type="password" placeholder="sk-ant-…">
+    <p class="hint">Se guarda solo en este navegador y viaja únicamente hacia la API de Anthropic cuando generas. Consíguela en <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+
+    <label class="modal-label" for="modelSelect">Modelo</label>
+    <select id="modelSelect">
+      <option value="claude-sonnet-5" selected>Claude Sonnet 5 — recomendado</option>
+      <option value="claude-opus-4-8">Claude Opus 4.8 — más potencia</option>
+      <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 — más rápido</option>
+    </select>
+
+    <div class="modal-actions">
+      <button id="saveSettingsBtn" class="btn-generate" type="button">Guardar</button>
+      <button id="closeSettingsBtn" class="btn-secondary" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
